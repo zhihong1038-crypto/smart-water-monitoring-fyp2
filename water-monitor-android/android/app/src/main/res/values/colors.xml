@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand ink used by the splash and system bars. -->
+    <color name="ink">#070C0F</color>
+    <color name="aqua">#3EE0C4</color>
+</resources>

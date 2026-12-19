@@ -1,0 +1,16 @@
+# Smart Water Monitor - Python simulator requirements
+#
+# There are NO third-party packages. simulate.py uses only the Python
+# standard library:
+#   argparse, json, random, signal, sys, time, urllib.request, urllib.error,
+#   datetime
+#
+# So this file is intentionally empty. Running the command below is safe and
+# installs nothing:
+#
+#   python -m pip install -r requirements.txt
+#
+# Python 3.8 or newer is recommended.
+#
+# The web application itself is PHP/Laravel and does NOT use pip at all.
+# On Windows use setup.bat (bundled PHP 8.4) and start.bat.

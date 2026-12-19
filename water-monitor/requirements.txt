@@ -1,0 +1,7 @@
+# Python is only used by the optional telemetry simulator.
+# There are NO third-party packages - simulate.py uses the standard library.
+#
+#   python -m pip install -r requirements.txt    (installs nothing, exit 0)
+#
+# The web app is PHP/Laravel and does not use pip.
+-r simulator/requirements.txt

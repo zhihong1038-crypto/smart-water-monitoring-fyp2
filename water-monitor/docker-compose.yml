@@ -1,0 +1,39 @@
+services:
+  app:
+    build:
+      context: ./docker/php
+    container_name: water-app
+    working_dir: /app
+    volumes:
+      - ./backend:/app
+      - ./docker/php/php.ini:/usr/local/etc/php/conf.d/zz-water.ini:ro
+    ports:
+      - "8090:8000"
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: php artisan serve --host=0.0.0.0 --port=8000
+
+  db:
+    image: mysql:8.0
+    container_name: water-db
+    environment:
+      MYSQL_DATABASE: water_monitor
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_USER: water
+      MYSQL_PASSWORD: secret
+    ports:
+      - "3307:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-psecret"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  dbdata:

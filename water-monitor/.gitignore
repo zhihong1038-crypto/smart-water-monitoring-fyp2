@@ -1,0 +1,27 @@
+# firmware secrets
+firmware/esp32-water-node/config.h
+
+# python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+
+# local db / env (also covered by backend/.gitignore)
+backend/.env
+backend/database/*.sqlite
+
+# windows bundled runtime
+.runtime/
+
+# mqtt bridge
+bridge/.env
+bridge/*.log
+bridge/__pycache__/
+
+# MQTT C3 firmware secrets
+firmware/esp32-c3-mqtt/config.h
+
+# MQTT C3 firmware credentials
+esp32-c3-mqtt-node/config.h
